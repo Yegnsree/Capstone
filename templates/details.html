@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 75%;
+            margin: 40px auto;
+            border: 4px solid #0d47a1;
+            border-radius: 12px;
+            background: white;
+            padding: 30px;
+        }
+
+        .student-name {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1b5e20;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .info-box {
+            padding: 12px;
+            border: 2px solid #0d47a1;
+            border-radius: 8px;
+            background: #e3f2fd;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #0d47a1;
+        }
+
+        .value {
+            margin-top: 5px;
+        }
+
+        .back-btn {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .back-btn a {
+            padding: 10px 20px;
+            background: #0d47a1;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-btn a:hover {
+            background: #1565c0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    KALASALINGAM ACADEMY OF RESEARCH AND EDUCATION
+</header>
+
+<div class="container">
+
+    <div class="student-name">
+        {{ student.student_name }}
+    </div>
+
+    <div class="info-grid">
+
+        {% for key, value in student.items() %}
+            {% if key != 'student_name' %}
+            <div class="info-box">
+                <div class="label">{{ key.replace('_', ' ').title() }}</div>
+                <div class="value">{{ value }}</div>
+            </div>
+            {% endif %}
+        {% endfor %}
+
+    </div>
+
+    <div class="back-btn">
+        <a href="/dashboard">Back to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Student Recognition</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef3f9;
+            margin: 0;
+        }
+
+        header {
+            background: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 22px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .top-links {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+        }
+
+        .top-links a {
+            color: white;
+            margin-left: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 70%;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .mode-btn {
+            padding: 10px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #ccc;
+        }
+
+        .active {
+            background: #0d47a1;
+            color: white;
+        }
+
+        .upload-box {
+            margin-top: 20px;
+        }
+
+        .detect-btn {
+            margin-top: 10px;
+            padding: 10px 20px;
+            background: #0d47a1;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #e8f5e9;
+            border-left: 6px solid green;
+        }
+
+        .unknown {
+            background: #ffebee;
+            border-left: 6px solid red;
+        }
+
+        input[type="text"] {
+            width: 60%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+
+        .whatsapp-btn {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    KALASALINGAM ACADEMY OF RESEARCH AND EDUCATION
+
+    <div class="top-links">
+        <a href="/history">History</a>
+        <a href="/reset">New</a>
+        <a href="/logout">Logout</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <h2>Select Mode</h2>
+
+    <!-- MODE BUTTONS -->
+    <button id="imgBtn" class="mode-btn" onclick="selectMode('image')">Image</button>
+    <button id="vidBtn" class="mode-btn" onclick="selectMode('video')">Video</button>
+
+    <!-- IMAGE UPLOAD -->
+    <div id="imageSection" class="upload-box" style="display:none;">
+        <form action="/upload_image" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" required><br>
+            <button class="detect-btn">Detect Image</button>
+        </form>
+    </div>
+
+    <!-- VIDEO UPLOAD -->
+    <div id="videoSection" class="upload-box" style="display:none;">
+        <form action="/upload_video" method="post" enctype="multipart/form-data">
+            <input type="file" name="file" required><br>
+            <button class="detect-btn">Detect Video</button>
+        </form>
+    </div>
+
+    <!-- RESULTS -->
+    {% if results %}
+        {% for person in results %}
+            <div class="result-box {% if person.name == 'Unknown' %}unknown{% endif %}">
+
+                <h2>{{ person.name }}</h2>
+
+                {% if person.name != "Unknown" %}
+                    <a href="/details/{{ person.name }}">View Details</a><br>
+
+                    <input type="text" id="msg{{ loop.index }}" placeholder="Enter message">
+
+                    <br>
+                    <button class="whatsapp-btn"
+                        onclick="sendWhatsApp('{{ person.name }}', '{{ loop.index }}')">
+                        Send WhatsApp
+                    </button>
+                {% endif %}
+
+            </div>
+        {% endfor %}
+    {% endif %}
+
+</div>
+
+<!-- ✅ FIXED JAVASCRIPT -->
+<script>
+
+function selectMode(mode) {
+
+    document.getElementById("imageSection").style.display = "none";
+    document.getElementById("videoSection").style.display = "none";
+
+    document.getElementById("imgBtn").classList.remove("active");
+    document.getElementById("vidBtn").classList.remove("active");
+
+    if(mode === "image"){
+        document.getElementById("imageSection").style.display = "block";
+        document.getElementById("imgBtn").classList.add("active");
+    }
+    else{
+        document.getElementById("videoSection").style.display = "block";
+        document.getElementById("vidBtn").classList.add("active");
+    }
+}
+
+function sendWhatsApp(name, index){
+    let msg = document.getElementById("msg"+index).value;
+
+    if(msg==="") msg="Please report immediately";
+
+    window.location.href = "/send_whatsapp/" + name + "/" + encodeURIComponent(msg);
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>History</title>
+
+<style>
+body { font-family: Arial; background:#f4f6f9; }
+
+.container {
+    width:70%;
+    margin:40px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+}
+
+th {
+    background:#0d47a1;
+    color:white;
+}
+
+td, th {
+    padding:10px;
+    border:1px solid #ccc;
+    text-align:center;
+}
+
+.delete-btn {
+    background:red;
+    color:white;
+    padding:5px 10px;
+    border:none;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Detection History</h2>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Time</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+{% for h in history %}
+<tr>
+<td>{{ h.name }}</td>
+<td>{{ h.time }}</td>
+<td>{{ h.status }}</td>
+<td>
+<a href="/delete_history/{{ loop.index0 }}">
+<button class="delete-btn">Delete</button>
+</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+<a href="/dashboard">⬅ Back</a>
+
+</div>
+
+</body>
+</html>
